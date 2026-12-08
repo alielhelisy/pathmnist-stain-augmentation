@@ -58,8 +58,8 @@ split (CRC-VAL-HE-7K, a different centre) is read once.
 1. Open the [final notebook in Colab](https://colab.research.google.com/github/alielhelisy/pathmnist-stain-augmentation/blob/main/notebooks/AhmedAli_PathMNIST_Final.ipynb).
 2. Runtime → Change runtime type → **T4 GPU**; then Runtime → **Run all**. (`TRAIN = False` is the default in Section 1.)
 3. The notebook installs `medmnist==3.0.2`, downloads PathMNIST 64×64 (1.07 GB), downloads the 12 released checkpoints
-   and TensorBoard logs from the public Drive folder (40 s in our test), and recomputes every table and figure.
-   Measured run time of the whole notebook in a clean folder: 15 min on a 16-core laptop CPU without GPU (dataset
+   and TensorBoard logs from the public Drive folder (under a minute in our tests), and recomputes every table and figure.
+   Measured run time of the whole notebook in a clean folder: 16.9 min on a 16-core laptop CPU without GPU (dataset
    already in the medmnist cache).
 
 Expected outputs: Section 7 prints `Selected configuration on validation: E1`; Section 8 prints the external-test table
@@ -106,7 +106,7 @@ downloads them. `data/split_manifest.json` records counts and SHA-256 fingerprin
 
 ## Troubleshooting
 * **Colab disconnected during training:** Run all again; finished runs are loaded from Drive.
-* **No GPU:** evaluation and inference run on CPU (15 min measured on a 16-core laptop CPU); retraining needs a GPU in practice.
+* **No GPU:** evaluation and inference run on CPU (16.9 min measured on a 16-core laptop CPU; a fresh Colab CPU-only runtime also reproduced every number); retraining needs a GPU in practice.
 * **Dataset download slow or interrupted:** rerun the data cell; medmnist resumes from its cache (`~/.medmnist`).
 * **A checkpoint download fails:** check internet access to drive.google.com, or download the file manually from the
   Drive folder into `PathMNIST_Project/checkpoints/`.
