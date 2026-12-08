@@ -1,0 +1,5 @@
+config,description,val_macro_f1_mean,val_macro_f1_sd,test_macro_f1_mean,test_macro_f1_sd,test_accuracy_mean,test_precision_mean,test_recall_mean,val_minus_test_gap
+B0,Small CNN from scratch (baseline),0.9948,0.0007,0.9048,0.0110,0.9296,0.9151,0.9089,0.0900
+E1,"ResNet18, ImageNet weights",0.9956,0.0004,0.9176,0.0112,0.9377,0.9230,0.9194,0.0780
+E2,E1 + HED stain augmentation,0.9921,0.0008,0.9126,0.0168,0.9407,0.9197,0.9108,0.0795
+E3,E1 + RGB colour jitter,0.9918,0.0002,0.9367,0.0060,0.9541,0.9333,0.9408,0.0551

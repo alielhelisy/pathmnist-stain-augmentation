@@ -1,0 +1,56 @@
+{
+ "seeds": [
+  42,
+  7,
+  2026
+ ],
+ "epochs": 15,
+ "batch_size": 128,
+ "optimizer": "AdamW",
+ "weight_decay": 0.0001,
+ "scheduler": "CosineAnnealingLR over 15 epochs",
+ "loss": "cross-entropy",
+ "checkpoint_selection": "epoch with the highest validation macro-F1 (no early stopping)",
+ "configuration_selection": "highest mean validation macro-F1 over the three seeds -> E1",
+ "input": "RGB 64x64, scaled to [0, 1], ImageNet mean (0.485, 0.456, 0.406) / std (0.229, 0.224, 0.225)",
+ "geometric_augmentation_all_runs": "random horizontal/vertical flips and 90-degree rotations, random stream keyed by (seed, epoch, index)",
+ "hypothesis_rule": "mean paired E2 - E1 external-test macro-F1 >= 0.02, larger than the SD of the paired differences, and validation macro-F1 drop <= 0.01 (fixed before testing)",
+ "configurations": {
+  "B0": {
+   "model": "small CNN from scratch (3 conv blocks 32/64/128, GAP, dropout 0.3, linear 128->9)",
+   "params": 289065,
+   "lr": 0.001,
+   "colour_augmentation": "none"
+  },
+  "E1": {
+   "model": "torchvision resnet18, IMAGENET1K_V1 weights, new 512->9 layer, all layers trainable",
+   "params": 11181129,
+   "lr": 0.0003,
+   "colour_augmentation": "none"
+  },
+  "E2": {
+   "model": "as E1",
+   "lr": 0.0003,
+   "colour_augmentation": "HED stain augmentation: channel*alpha+beta, alpha in [0.95,1.05], beta in [-0.01,0.01] (sigma=0.05)"
+  },
+  "E3": {
+   "model": "as E1",
+   "lr": 0.0003,
+   "colour_augmentation": "RGB jitter: brightness/contrast/saturation +-0.2, hue +-0.05 (s=0.2)"
+  }
+ },
+ "run_ids": [
+  "B0_seed42",
+  "B0_seed7",
+  "B0_seed2026",
+  "E1_seed42",
+  "E1_seed7",
+  "E1_seed2026",
+  "E2_seed42",
+  "E2_seed7",
+  "E2_seed2026",
+  "E3_seed42",
+  "E3_seed7",
+  "E3_seed2026"
+ ]
+}

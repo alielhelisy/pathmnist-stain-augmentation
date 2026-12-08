@@ -1,0 +1,68 @@
+{
+ "dataset": "PathMNIST (MedMNIST v3, medmnist 3.0.2)",
+ "image_size": 64,
+ "license": "CC BY 4.0",
+ "source": "https://medmnist.com/ (pathmnist_64.npz, downloaded by medmnist)",
+ "split_rule": "official MedMNIST split; train/val from NCT-CRC-HE-100K, test from CRC-VAL-HE-7K",
+ "class_mapping": {
+  "0": "adipose",
+  "1": "background",
+  "2": "debris",
+  "3": "lymphocytes",
+  "4": "mucus",
+  "5": "smooth muscle",
+  "6": "normal colon mucosa",
+  "7": "cancer-associated stroma",
+  "8": "colorectal adenocarcinoma epithelium"
+ },
+ "splits": {
+  "train": {
+   "n": 89996,
+   "per_class": [
+    9366,
+    9509,
+    10360,
+    10401,
+    8006,
+    12182,
+    7886,
+    9401,
+    12885
+   ],
+   "images_sha256": "eccfdbdcd57ce4e88ad069f1d930bc1ddf9c92db51995b0d165aee0fa36f346f",
+   "labels_sha256": "30ca332b3a06ee11456285e50848701d04bc8f3a0b1dc28d7383634c8e3efe47"
+  },
+  "val": {
+   "n": 10004,
+   "per_class": [
+    1041,
+    1057,
+    1152,
+    1156,
+    890,
+    1354,
+    877,
+    1045,
+    1432
+   ],
+   "images_sha256": "fdfed85f052dab2b2815ed015e54549467f160b17cbaeffa9e228543cc9fc675",
+   "labels_sha256": "d8ec3b53a6e1062b7cd0558c19d4907b32aaea691a4aa77c672634aa499d9947"
+  },
+  "test": {
+   "n": 7180,
+   "per_class": [
+    1338,
+    847,
+    339,
+    634,
+    1035,
+    592,
+    741,
+    421,
+    1233
+   ],
+   "images_sha256": "b3363446e8ab32e1aafd03921b8d023d5902f422629a1203721c8eeadee73b6e",
+   "labels_sha256": "3d08a60fe2cfec1415a3f0d38aabb442c646ec290e6be54b9e0242dff38730a7"
+  }
+ }
+}
