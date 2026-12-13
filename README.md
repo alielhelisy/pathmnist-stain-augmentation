@@ -14,7 +14,7 @@ split (CRC-VAL-HE-7K, a different centre) is read once.
 | Final notebook (opens in Colab) | https://colab.research.google.com/github/alielhelisy/pathmnist-stain-augmentation/blob/main/notebooks/AhmedAli_PathMNIST_Final.ipynb |
 | Training-run notebook (Colab T4, 28 Nov 2026) | https://colab.research.google.com/drive/1No1fqwDlM5Xh9Uys6A1sSmPFu5_kmVaD |
 | Checkpoints, TensorBoard logs, results (public Drive) | https://drive.google.com/drive/folders/1Z_efGvaxJH1I33H1ZwsWnGJNSDCVV82H |
-| Presentation video | (link added after recording) |
+| Presentation video | https://drive.google.com/file/d/1guGHS6tnN_at5C5NrJEWhto-WSDLWsfy/view?usp=sharing |
 
 ## Results (mean ± SD over three seeds)
 
